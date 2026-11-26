@@ -45,9 +45,10 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.md': 'text/markdown; charset=utf-8',
 };
 
-const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.txt', '.json']);
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.txt', '.json', '.md']);
 
 function cacheControl(filePath) {
   const base = path.basename(filePath);
