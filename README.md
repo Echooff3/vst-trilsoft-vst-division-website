@@ -111,6 +111,10 @@ Each plug-in is one HTML file with its own look. Copy the idea of [`public/wildc
 
 You do not need to edit `server.js`. `/<slug>` and `/<slug>/` are served from `public/<slug>.html` whenever that file is there, and `/<slug>.html` keeps working. A missing path returns `public/404.html` with status 404.
 
+## Keeping the agent files in sync
+
+`public/SKILL.md` and `public/references/*.md` mirror the product pages. **Every site change that touches a plug-in's price, formats, installer links, activation flow, controls, or support/policy copy must update the matching skill files in the same commit** (new plug-in → new `references/<slug>.md` + SKILL.md catalog entry + `llms.txt` line). If the page and the skill disagree, the page wins — fix the skill.
+
 ## Layout
 
 ```
@@ -124,6 +128,9 @@ public/
   faq.html              FAQ, including the refund policy
   refunds.html          redirect stub for /faq#refunds
   llms.txt              llmstxt.org summary
+  SKILL.md              agent support skill (served at /SKILL.md)
+  references/           per-plug-in operating docs for the skill
+                        (wildcard, conceal-n-strike, bruno, mac, midi-fart-sniffer)
   tour.css              scroll tutorial styles
   tour.js               scroll tutorial engine
   mfs-window.css        MIDI Fart Sniffer's window, rebuilt from the plug-in (with js/mfs-window.js);

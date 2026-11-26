@@ -20,6 +20,7 @@ Paid plug-ins are listed first. MIDI Fart Sniffer stays last.
 ## Policies
 
 - [FAQ](https://vst.trilsoft.com/faq): Answers on the plug-ins, formats, keys, installers, refunds, and contact. Nothing is hidden in a toggle.
+- [Agent skill](https://vst.trilsoft.com/SKILL.md): Support procedure for AI assistants — catalog, installers, activation, full operating references per plug-in. Report issues to help@trilsoft.com.
 - [Privacy](https://vst.trilsoft.com/privacy): Tril$oft sets no cookies of its own and does not collect visitor data.
 - [Refunds](https://vst.trilsoft.com/faq#refunds): Digital sales are final, with no automatic refunds. If a plug-in won't install, activate, or work as the page says, email help@trilsoft.com. Replies come as life permits.
 - [Credits](https://vst.trilsoft.com/faq#credits): Bruno's preview drums: The Aasimonster by DrumGizmo.org (https://drumgizmo.org), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Mixed to stereo and trimmed for Bruno.
