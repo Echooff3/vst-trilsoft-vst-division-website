@@ -22,7 +22,7 @@ Paid plug-ins are listed before the free one.
 ## Formats and installers
 
 - All plug-ins: VST3, CLAP, Audio Unit, macOS standalone app. Bruno and MIDI Fart Sniffer also ship a Max for Live device. No Windows builds.
-- Installers are macOS 11+, universal (Apple Silicon + Intel), signed + notarized. Wild Card, Conceal-N-Strike, and Bruno are 0.1.0; MIDI Fart Sniffer is 0.1.1. The same links always serve the newest build (no separate updater):
+- Installers are macOS 11+, universal (Apple Silicon + Intel), signed + notarized. Wild Card and Conceal-N-Strike are 0.1.0; Bruno is 0.1.1; MIDI Fart Sniffer is 0.1.1. The same links always serve the newest build (no separate updater):
   - Wild Card: https://github.com/Echooff3/vst-public-releases/releases/download/wildcard-latest/Wild-Card-macOS.pkg
   - Conceal-N-Strike: https://github.com/Echooff3/vst-public-releases/releases/download/conceal-n-strike-latest/Conceal-N-Strike-macOS.pkg
   - Bruno: https://github.com/Echooff3/vst-public-releases/releases/download/bruno-latest/Bruno-macOS.pkg
@@ -48,7 +48,7 @@ Load the reference matching the user's plug-in before giving steps:
 
 - `references/wildcard.md` — Wild Card: controller mapping, mouse/trackpad scratching, Ableton capture takes, Deck A/B sharing one Starlight.
 - `references/conceal-n-strike.md` — Conceal-N-Strike: command clock, payload/cue, the 64-step channel strips (Conceal moves, Strike cuts), sector banks.
-- `references/bruno.md` — Bruno: setup, count-in, mood pad, sections, fills, variation, phrasing, keyswitches, MIDI output, drum map, Ableton/Logic routing.
+- `references/bruno.md` — Bruno: setup, count-in, mood pad, sections, fills, variation, Beatdown (0.1.1), phrasing, keyswitches, MIDI output, drum map, Ableton/Logic routing.
 - `references/mac.md` — Mac: Rage paw, mood pad, punk sections, fills, variation, Beatdown sidechain chugs, tempo/phrasing, keyswitches, output, Ableton/Logic routing.
 - `references/midi-fart-sniffer.md` — MIDI Fart Sniffer: dumpster, sniffing, groove card, tempo modes, MIDI output, drag-to-track, Ableton/Logic routing.
 

@@ -20,9 +20,16 @@ Auto-drummer. He plays MIDI into the user's drum plug-in (EZdrummer, Superior Dr
 - **VARIATION** — 0 = library as written. Higher = looser timing/velocity, ghost notes, extra kicks, open hats, swapped crashes. **SAME TAKE** repeats one performance (bounce matches); **REROLL** deals a new one; **NEW TAKE** rolls fresh dice every start.
 - **Phrasing** — BARS: 4, 8, or 16 per phrase. START: wait for next BAR or BEAT, or NOW. TEMPO: HOST follows the DAW; SET is draggable; HALF / DOUBLE play half/double time.
 
+## Beatdown (new in 0.1.1)
+
+**BEATDOWN** latches breakdown mode: sidechain chugs trigger a kick plus a crash, crashes alternate. In Beatdown the mood pad shows breakdown patterns instead.
+
+- **THRESHOLD** (starts 30%) — lower catches softer palm mutes. **HITS**: Single, Triplets from 28%, Quad Blast from 72%. **CHUGS / GROOVE / BOTH** (Both is the start); in Chugs, **SNARE** starts at 35%, otherwise the line reads PUCK PICKS THE BED.
+- Meter −60–0 dB (red above −12); **TRIG** flashes on each chug. Patterns: HALF, AND, DOT, PUSH, WASH, BELL, CHINA, STEP, CALL, MOSH.
+
 ## Keyswitches
 
-C-1 start/stop, C#-1 fill now, D-1–A-1 sections 1–8. FROM and CHANNEL move them; "last heard" shows the last one (catches octave mistakes). All other notes pass through.
+C-1 start/stop, C#-1 fill now, D-1–A-1 sections 1–8, **C0** Beatdown (wins over the movable bank; standalone: B). FROM and CHANNEL move them; "last heard" shows the last one (catches octave mistakes). All other notes pass through.
 
 ## Output and mapping
 
