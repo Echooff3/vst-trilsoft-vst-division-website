@@ -2,7 +2,7 @@
 
 Static marketing site. The homepage is a full-screen scroll film with a desktop layout and a portrait layout (tablet portrait and phones). Each plug-in gets its own page and its own theme. Wild Card is the first one.
 
-No framework and no build step. Railway runs the same command you use locally: `node server.js`.
+No framework and no build step. The live site is static files in S3 behind CloudFront (see Deploy below); `node server.js` is only for local dev and its clean-URL behavior is mirrored by the CDN config.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ node server.js
 
 Then open [http://localhost:8080](http://localhost:8080).
 
-`PORT` defaults to `8080`. The process listens on `0.0.0.0`, which is what Railway expects. `npm start` is the same command.
+`PORT` defaults to `8080`. The process listens on `0.0.0.0`.
 
 | URL | Page |
 | --- | --- |
@@ -33,15 +33,26 @@ Paid plug-ins are listed before MIDI Fart Sniffer. The free section stays last.
 | `/refunds` | Redirects to `/faq#refunds` (`/refunds.html` too) |
 | `/llms.txt` | Short site summary for language models |
 
-## Deploy on Railway
+## Deploy on AWS (S3 + CloudFront)
 
-This repo has a `Dockerfile`. Railway builds that image and starts it with `node server.js`. The server reads `PORT` from the environment (Railway sets it). `railway.toml` points the health check at `/`.
+Live: S3 bucket `trilsoft-vst-site-f19f1525`, CloudFront distribution `ELSCB1CI491YP` ("Trilsoft VST Division static site (preview)", alias `vst.trilsoft.com`). Use the `hermes-admin` AWS profile (`~/.aws/credentials`).
 
-1. Create a Railway project from this GitHub repo.
-2. Leave the builder on the Dockerfile. There is nothing to compile.
-3. Deploy, then attach a public domain in the service settings.
+```bash
+export AWS_PROFILE=hermes-admin
+aws s3 sync public/ s3://trilsoft-vst-site-f19f1525
+# Markdown must serve as text/markdown (s3 sync uploads it as octet-stream):
+for f in SKILL.md references/*.md; do
+  aws s3 cp "s3://trilsoft-vst-site-f19f1525/$f" "s3://trilsoft-vst-site-f19f1525/$f" \
+    --content-type "text/markdown; charset=utf-8" \
+    --metadata-directive REPLACE \
+    --cache-control "public, max-age=0, must-revalidate"
+done
+aws cloudfront create-invalidation --distribution-id ELSCB1CI491YP --paths "/*"
+```
 
-To ship a change, merge to the branch Railway watches and let it redeploy. HTML is sent with `Cache-Control: public, max-age=0, must-revalidate`. Images under `public/assets/` are cached for seven days. Text responses are gzip-compressed when the browser allows it.
+No `--delete` on the sync (additive only). HTML is revalidated (`max-age=0`); images cache for a week; CloudFront handles gzip. The old Railway/Dockerfile path (`railway.toml`, `Dockerfile`) is retired — `server.js` stays for local dev only.
+
+To ship a change, commit to `main`, push, then run the sync + invalidation above.
 
 ## Buy Now
 
